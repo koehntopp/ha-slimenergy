@@ -38,7 +38,7 @@ Status words ("Producing", "Using"), visual editor, translations, per-field clic
 - Screenshots in `docs/` (README) are made headless from `preview.html` (`?only=card`, `?only=editor&open=2`): `Google Chrome --headless=new --force-device-scale-factor=2 --window-size=W,H --screenshot=docs/X.png URL`. Regenerate when card or editor look changes. Editor shots use the mocked `ha-form`, not real HA widgets.
 
 ## Workflow
-- Commit every successful change right away and push; every push gets a new semver tag (minor: new card/option, patch: fix/tweak), pushed with it — releases follow tags.
+- Commit every successful change right away and push; every push gets a new GitHub release (semver: minor for new options, patch for fixes), tagged and released with a one-line note — HACS updates from releases, not tags.
 - Preview: `python3 -m http.server 8765` in repo root, open `http://localhost:8765/preview.html` (file:// does not run scripts in the browser pane).
 - After EVERY change to the card, `preview.html`, or config options: update `preview.html` so it exercises the change (mock entities, config), reload it in the browser pane, and check a screenshot.
 - Editing `preview.html` makes the harness auto-open a blank `file://` tab and front it. After each edit: close that tab, front the `http://localhost:8765` tab, reload, screenshot.
